@@ -231,7 +231,7 @@ function Projects() {
 
   return (
     <section id="projects" className="projects-section">
-      <span className="micro">04 / SELECTED WORK</span>
+      <span className="micro">01 / SELECTED WORK</span>
       <Reveal><h2 className="hero-heading section-heading">Projects</h2></Reveal>
       <div className="project-index">{projects.map((project, index) => (
         <ProjectCard key={project.name} project={project} index={index} onOpen={button => {
@@ -270,7 +270,7 @@ function Research() {
     <section className="profile-section research-section" id="research" aria-labelledby="research-title">
       <div className="board-card">
         <div className="profile-heading">
-          <span className="micro">Studies &amp; experiments</span>
+          <span className="micro">02 / Studies &amp; experiments</span>
           <h2 id="research-title">Research and Case Studies</h2>
         </div>
         <div className="research-grid">
@@ -305,7 +305,7 @@ function Toolkit() {
   return (
     <section className="profile-section" id="toolkit" aria-labelledby="toolkit-title">
       <article className="project-card board-card">
-        <div className="profile-heading"><span className="micro">05 / Tools I use</span><h2 id="toolkit-title">Skills</h2></div>
+        <div className="profile-heading"><span className="micro">03 / Tools I use</span><h2 id="toolkit-title">Skills</h2></div>
         <label className="skills-filter">
           <span className="micro">Skill category</span>
           <select value={activeGroup} onChange={event => setActiveGroup(Number(event.currentTarget.value))}>
@@ -341,7 +341,7 @@ function Certifications() {
   return (
     <section className="profile-section" id="certifications" aria-labelledby="certifications-title">
       <article className="project-card board-card">
-        <div className="profile-heading"><span className="micro">06 / Credentials</span><h2 id="certifications-title">Certifications</h2></div>
+        <div className="profile-heading"><span className="micro">04 / Credentials</span><h2 id="certifications-title">Certifications</h2></div>
         <Board name="certifications">{bounds => (
           <div className="certification-grid">
             {certifications.map(({ title, issuer, result, url, preview }) => (
@@ -365,7 +365,7 @@ function Gallery() {
   return (
     <section className="profile-section" id="gallery" aria-labelledby="gallery-title">
       <article className="project-card board-card">
-        <div className="profile-heading"><span className="micro">07 / Away from the desk</span><h2 id="gallery-title">Gallery</h2></div>
+        <div className="profile-heading"><span className="micro">05 / Away from the desk</span><h2 id="gallery-title">Gallery</h2></div>
         <Board name="gallery">{bounds => (
           <div className="gallery-board">
             {gallery.map(({ file, title, alt, cutout }) => <BoardPiece key={file} board="gallery" bounds={bounds} label={title}
@@ -386,7 +386,7 @@ function Backpack() {
   return (
     <section className="profile-section backpack-section" id="backpack" aria-labelledby="backpack-title">
       <article className="project-card board-card">
-        <div className="profile-heading"><span className="micro">08 / Everyday carry</span><h2 id="backpack-title">My Backpack</h2></div>
+        <div className="profile-heading"><span className="micro">06 / Everyday carry</span><h2 id="backpack-title">My Backpack</h2></div>
         <div className="backpack-board">
           <figure className="backpack-figure">
             <img className="backpack-mac" src="/media/macbook-air-m5-midnight.png" alt="Midnight MacBook Air M5, closed" loading="lazy" decoding="async" />
