@@ -3,5 +3,18 @@
   "framework": "vite",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/miracle",
+      "destination": "/miracle/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/miracle/:path*",
+      "destination": "https://miracle-three-rho.vercel.app/:path*"
+    }
+  ]
 }
