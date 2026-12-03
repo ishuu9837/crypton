@@ -9,8 +9,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { certifications, email, gallery, github, instagram, linkedin, projects, researchCases, toolkit, twitter } from "./content";
 import type { Project } from "./content";
 import { AIImageReveal } from "./components/ui/AIImageReveal";
-import { ActivityHeatmap } from "./components/ui/activity-heatmap";
-import githubActivity from "./github-activity";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
 const nav = [["Projects", "#projects"], ["Research", "#research"], ["Skills", "#toolkit"], ["Gallery", "#gallery"], ["Contact", "#contact"]];
@@ -268,20 +266,6 @@ function Projects() {
   );
 }
 
-function GitHubActivity() {
-  return (
-    <section className="profile-section" aria-labelledby="github-activity-title">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="github-activity-title">GitHub Activity</h2>
-        <a className="project-link" href={github}>
-          GitHub snapshot · {githubActivity.captured}
-        </a>
-      </div>
-      <ActivityHeatmap data={githubActivity.data} endDate={githubActivity.captured} weekStart={1} />
-    </section>
-  );
-}
-
 function Research() {
   return (
     <section className="profile-section research-section" id="research" aria-labelledby="research-title">
@@ -479,7 +463,6 @@ export function App() {
       <main className="site" id="main" tabIndex={-1}>
         {entered ? <Hero sound={sound} onSoundChange={() => setSound(v => !v)} onReplay={replay} /> : <div className="hero-reserve" aria-hidden="true" />}
         <Projects />
-        <GitHubActivity />
         <Research />
         <Toolkit />
         <Certifications />
