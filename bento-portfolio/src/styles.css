@@ -379,7 +379,7 @@ html:has(.gate[open]){overflow:hidden;background:#000}
 }
 
 :where(.neon-edge-button, .white-button, .project-link, .contact-links a,
-  .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+  .hero-bar, .project-card, .board-card, .research-card, .certification-card,
   .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure) {
   position: relative;
   --neon-beam: #fff;
@@ -387,13 +387,13 @@ html:has(.gate[open]){overflow:hidden;background:#000}
 }
 
 :root[data-theme="light"] :where(.neon-edge-button, .white-button, .project-link,
-  .contact-links a, .hero-nav a, .project-card, .board-card, .research-card,
+  .contact-links a, .hero-bar, .project-card, .board-card, .research-card,
   .certification-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure) {
   --neon-beam: #8b2445;
 }
 
 :where(.neon-edge-button, .white-button, .project-link, .contact-links a,
-  .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+  .hero-bar, .project-card, .board-card, .research-card, .certification-card,
   .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure)::after {
   position: absolute;
   inset: 0;
@@ -411,7 +411,7 @@ html:has(.gate[open]){overflow:hidden;background:#000}
 }
 
 :where(.neon-edge-button[data-neon-glow], .white-button, .project-link, .contact-links a,
-  .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+  .hero-bar, .project-card, .board-card, .research-card, .certification-card,
   .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure):is(:hover, :focus-visible, :focus-within)::after {
   opacity: .9;
   animation-play-state: running;
@@ -419,8 +419,12 @@ html:has(.gate[open]){overflow:hidden;background:#000}
 
 @media (prefers-reduced-motion: reduce) {
   :where(.neon-edge-button, .white-button, .project-link, .contact-links a,
-    .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+    .hero-bar, .project-card, .board-card, .research-card, .certification-card,
     .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure)::after {
     animation: none;
   }
+}
+
+.hero-bar :is(.neon-edge-button, .white-button)::after {
+  content: none;
 }
