@@ -36,6 +36,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { NeonEdgeButton } from "./NeonEdgeButton";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 /* -------------------------------------------------------------------------- */
@@ -603,13 +604,13 @@ export const AIImageReveal = forwardRef<AIImageRevealHandle, AIImageRevealProps>
         {phase === "error" && (
           <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
             <p className="text-[13.5px] text-neutral-600 [html[data-theme=dark]_&]:text-neutral-300">Couldn’t load the image.</p>
-            <button
+            <NeonEdgeButton
               type="button"
               onClick={() => setRun((n) => n + 1)}
               className="h-9 rounded-full bg-neutral-900 px-4 text-[12.5px] font-medium text-white transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 [html[data-theme=dark]_&]:bg-white [html[data-theme=dark]_&]:text-neutral-900"
             >
               Try again
-            </button>
+            </NeonEdgeButton>
           </div>
         )}
       </div>

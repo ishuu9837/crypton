@@ -366,3 +366,61 @@ html:has(.gate[open]){overflow:hidden;background:#000}
 .academy-project-copy span{font-size:clamp(9px,3cqw,15px)}
 .academy-project-copy strong{font-size:clamp(20px,9cqw,62px);line-height:.98}
 .project-dialog .academy-project-preview{max-height:42dvh;border-radius:10px}
+
+/* The rotating edge sits above the surface without intercepting clicks or drags. */
+@property --neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes easyui-neon-rotate {
+  to { --neon-angle: 360deg; }
+}
+
+:where(.neon-edge-button, .white-button, .project-link, .contact-links a,
+  .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+  .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure) {
+  position: relative;
+  --neon-beam: #fff;
+  --neon-duration: 3s;
+}
+
+:root[data-theme="light"] :where(.neon-edge-button, .white-button, .project-link,
+  .contact-links a, .hero-nav a, .project-card, .board-card, .research-card,
+  .certification-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure) {
+  --neon-beam: #8b2445;
+}
+
+:where(.neon-edge-button, .white-button, .project-link, .contact-links a,
+  .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+  .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure)::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  content: "";
+  pointer-events: none;
+  background: conic-gradient(from var(--neon-angle), transparent 280deg, var(--neon-beam) 340deg, transparent 360deg);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .42;
+  animation: easyui-neon-rotate var(--neon-duration) linear infinite;
+  animation-play-state: paused;
+}
+
+:where(.neon-edge-button[data-neon-glow], .white-button, .project-link, .contact-links a,
+  .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+  .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure):is(:hover, :focus-visible, :focus-within)::after {
+  opacity: .9;
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.neon-edge-button, .white-button, .project-link, .contact-links a,
+    .hero-nav a, .project-card, .board-card, .research-card, .certification-card,
+    .contact-card, .project-preview-frame, .dot-board, .about-popover-card, .photo-piece figure)::after {
+    animation: none;
+  }
+}

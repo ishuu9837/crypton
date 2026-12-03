@@ -1,3 +1,4 @@
+import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
@@ -9,8 +10,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { certifications, email, gallery, github, instagram, linkedin, projects, researchCases, toolkit, twitter } from "./content";
 import type { Project } from "./content";
 import { AIImageReveal } from "./components/ui/AIImageReveal";
-import { ActivityHeatmap } from "./components/ui/activity-heatmap";
-import githubActivity from "./github-activity";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
 const nav = [["Projects", "#projects"], ["Research", "#research"], ["Skills", "#toolkit"], ["Gallery", "#gallery"], ["Contact", "#contact"]];
@@ -46,14 +45,14 @@ function Hero({ sound, onSoundChange, onReplay }: {
             {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="header-controls">
-            <button className="white-button icon-button" type="button" onClick={onSoundChange}
+            <NeonEdgeButton className="white-button icon-button" type="button" onClick={onSoundChange}
               aria-label="Replay sound" aria-pressed={sound} title={sound ? "Replay sound on" : "Replay sound off"}>
               {sound ? <Volume2 size={17} aria-hidden="true" /> : <VolumeX size={17} aria-hidden="true" />}
-            </button>
+            </NeonEdgeButton>
             <ThemeToggle />
-            <button className="white-button icon-button" type="button" onClick={onReplay} aria-label="Replay intro" title="Replay intro">
+            <NeonEdgeButton className="white-button icon-button" type="button" onClick={onReplay} aria-label="Replay intro" title="Replay intro">
               <RotateCcw size={17} aria-hidden="true" />
-            </button>
+            </NeonEdgeButton>
             <details className="mobile-menu" onKeyDown={event => {
               if (event.key === "Escape" && event.currentTarget.open) {
                 event.currentTarget.open = false;
@@ -124,11 +123,11 @@ function AboutPreview({ name, children }: { name: string; children: ReactNode })
       onPointerEnter={event => { if (event.pointerType === "mouse") setMode(current => current ?? "hover"); }}
       onPointerLeave={() => setMode(current => current === "hover" ? null : current)}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setMode(null); }}>
-      <button type="button" ref={trigger} aria-expanded={open} aria-controls={id}
+      <NeonEdgeButton type="button" ref={trigger} aria-expanded={open} aria-controls={id}
         onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setMode("focus"); }}
         onClick={() => setMode(current => current === "pinned" ? null : "pinned")}>
         {children}
-      </button>
+      </NeonEdgeButton>
       <span id={id} hidden={!open} className="about-popover" data-above={above}
         style={{ left: `calc(50% + ${offset}px)` }}>
         <a href={project.url ?? project.repo ?? "#projects"} className="about-popover-card">
@@ -191,7 +190,7 @@ function ProjectCard({ project, index, onOpen }: {
 
   return (
     <article className="project-card">
-      <button className="project-preview" type="button" aria-haspopup="dialog"
+      <NeonEdgeButton className="project-preview" type="button" aria-haspopup="dialog"
         aria-label={"View project details for " + project.name} onClick={event => onOpen(event.currentTarget)}>
         <span className="project-preview-frame" ref={frame} data-playing={project.illustration ? undefined : visible}>
           <span className="project-preview-window">
@@ -205,7 +204,7 @@ function ProjectCard({ project, index, onOpen }: {
           <span className="project-stamp micro">EXP. {String(index + 1).padStart(3, "0")}</span>
           <span className="preview-action">Project details <ArrowRight size={13} aria-hidden="true" /></span>
         </span>
-      </button>
+      </NeonEdgeButton>
       <div className="project-card-copy">
         <div className="project-title-row">
           <h3>{project.name}</h3>
@@ -248,8 +247,8 @@ function Projects() {
         {selected && <article>
           <header className="project-dialog-header">
             <div><p className="micro">{selected.category}</p><h3 id="project-dialog-title">{selected.name}</h3></div>
-            <button type="button" className="white-button icon-button" aria-label="Close project details" autoFocus
-              onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button>
+            <NeonEdgeButton type="button" className="white-button icon-button" aria-label="Close project details" autoFocus
+              onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></NeonEdgeButton>
           </header>
           {selected.previewVideo
             ? <AcademyProjectPreview src={selected.previewVideo} visible />
@@ -264,20 +263,6 @@ function Projects() {
           </div>
         </article>}
       </dialog>
-    </section>
-  );
-}
-
-function GitHubActivity() {
-  return (
-    <section className="profile-section" aria-labelledby="github-activity-title">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="github-activity-title">GitHub Activity</h2>
-        <a className="project-link" href={github}>
-          GitHub snapshot · {githubActivity.captured}
-        </a>
-      </div>
-      <ActivityHeatmap data={githubActivity.data} endDate={githubActivity.captured} weekStart={1} />
     </section>
   );
 }
@@ -479,7 +464,6 @@ export function App() {
       <main className="site" id="main" tabIndex={-1}>
         {entered ? <Hero sound={sound} onSoundChange={() => setSound(v => !v)} onReplay={replay} /> : <div className="hero-reserve" aria-hidden="true" />}
         <Projects />
-        <GitHubActivity />
         <Research />
         <Toolkit />
         <Certifications />

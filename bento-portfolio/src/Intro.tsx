@@ -1,3 +1,4 @@
+import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
@@ -70,10 +71,10 @@ export const Intro = forwardRef<IntroPlayer, { autoplay: boolean; onFinish: () =
         <video ref={video} src="/media/intro.mp4" preload={autoplay ? "auto" : "none"} playsInline aria-hidden="true"
           onEnded={finish} onError={finish} />
         <div className="gate-actions">
-          <button className="gate-sound" type="button" onClick={toggleSound} aria-label={muted ? "Unmute intro" : "Mute intro"}>
+          <NeonEdgeButton className="gate-sound" type="button" onClick={toggleSound} aria-label={muted ? "Unmute intro" : "Mute intro"}>
             {muted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
-          </button>
-          <button className="gate-skip" type="button" onClick={finish} autoFocus>Skip intro <span aria-hidden="true">↗</span></button>
+          </NeonEdgeButton>
+          <NeonEdgeButton className="gate-skip" type="button" onClick={finish} autoFocus>Skip intro <span aria-hidden="true">↗</span></NeonEdgeButton>
         </div>
       </dialog>
     );

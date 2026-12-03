@@ -1,3 +1,4 @@
+import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useEffect, useSyncExternalStore } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
@@ -52,7 +53,7 @@ export function ThemeToggle(): ReactNode {
   }
 
   return (
-    <button
+    <NeonEdgeButton
       className="white-button icon-button theme-toggle"
       type="button"
       onClick={toggleTheme}
@@ -64,6 +65,6 @@ export function ThemeToggle(): ReactNode {
         <Sun className={`theme-icon${isDark ? " is-visible" : ""}`} size={18} />
         <Moon className={`theme-icon${mounted && !isDark ? " is-visible" : ""}`} size={18} />
       </span>
-    </button>
+    </NeonEdgeButton>
   );
 }
