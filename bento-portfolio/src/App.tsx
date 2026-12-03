@@ -1,8 +1,7 @@
-import { Bookshelf, type BookItem } from "./components/ui/Bookshelf";
 import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, RotateCcw, Twitter, Volume2, VolumeX, X } from "lucide-react";
 import { Intro, shouldShowIntro } from "./Intro";
 import type { IntroPlayer } from "./Intro";
@@ -183,18 +182,45 @@ function AcademyProjectPreview({ src, visible }: { src: string; visible: boolean
   );
 }
 
-const projectColors = ["#712943", "#304b45", "#384b66", "#735139", "#483762", "#344a55"];
+function ProjectCard({ project, index, onOpen }: {
+  project: Project; index: number; onOpen: (trigger: HTMLButtonElement) => void;
+}) {
+  const frame = useRef<HTMLSpanElement>(null);
+  const visible = useInView(frame);
 
-const projectBooks: BookItem[] = projects.map((project, index) => ({
-  id: project.name,
-  title: project.name,
-  author: project.category.split(" / ")[0],
-  color: projectColors[index % projectColors.length],
-  coverImage: project.image,
-  description: project.overview,
-  tags: project.stack.split(" · "),
-  type: "mono",
-}));
+  return (
+    <article className="project-card">
+      <NeonEdgeButton className="project-preview" type="button" aria-haspopup="dialog"
+        aria-label={"View project details for " + project.name} onClick={event => onOpen(event.currentTarget)}>
+        <span className="project-preview-frame" ref={frame} data-playing={project.illustration ? undefined : visible}>
+          <span className="project-preview-window">
+            {project.previewVideo
+              ? <AcademyProjectPreview src={project.previewVideo} visible={visible} />
+              : <img src={project.image} alt="" loading="lazy" decoding="async" />}
+          </span>
+        </span>
+        <span className="project-card-meta">
+          <span className="project-note">{project.category.split(" / ")[0]}</span>
+          <span className="project-stamp micro">EXP. {String(index + 1).padStart(3, "0")}</span>
+          <span className="preview-action">Project details <ArrowRight size={13} aria-hidden="true" /></span>
+        </span>
+      </NeonEdgeButton>
+      <div className="project-card-copy">
+        <div className="project-title-row">
+          <h3>{project.name}</h3>
+          <div className="project-links">
+            {project.repo && <a className="project-link project-repo" href={project.repo} target="_blank" rel="noopener noreferrer"
+              aria-label={project.name + " on GitHub"} title="GitHub repository"><Github size={15} aria-hidden="true" /></a>}
+            {project.url && <a className="project-link project-live" href={project.url} target="_blank" rel="noopener noreferrer"
+              aria-label={project.name + " live site"}>Live <ArrowUpRight size={12} aria-hidden="true" /></a>}
+          </div>
+        </div>
+        <p className="project-summary">{project.overview}</p>
+        <p className="project-stack micro"><span>Made with</span> {project.stack}</p>
+      </div>
+    </article>
+  );
+}
 
 function Projects() {
   const [selected, setSelected] = useState<Project>();
@@ -209,28 +235,12 @@ function Projects() {
     <section id="projects" className="projects-section">
       <span className="micro">01 / SELECTED WORK</span>
       <Reveal><h2 className="hero-heading section-heading">Projects</h2></Reveal>
-      <Bookshelf
-        books={projectBooks}
-        ariaLabel="Portfolio projects"
-        className="mx-auto mt-8 max-w-5xl"
-        actions={(book, close) => {
-          const project = projects.find(item => item.name === book.id);
-          if (!project) return null;
-          return <>
-            <NeonEdgeButton className="white-button" onClick={event => {
-              trigger.current = event.currentTarget;
-              setSelected(project);
-            }}>Project details <ArrowRight size={14} aria-hidden="true" /></NeonEdgeButton>
-            {project.url && <a className="white-button" href={project.url} target="_blank" rel="noopener noreferrer">
-              Live site <ArrowUpRight size={14} aria-hidden="true" />
-            </a>}
-            {project.repo && <a className="white-button" href={project.repo} target="_blank" rel="noopener noreferrer">
-              <Github size={14} aria-hidden="true" /> GitHub
-            </a>}
-            <NeonEdgeButton className="white-button" onClick={close}>Close</NeonEdgeButton>
-          </>;
-        }}
-      />
+      <div className="project-index">{projects.map((project, index) => (
+        <ProjectCard key={project.name} project={project} index={index} onOpen={button => {
+          trigger.current = button;
+          setSelected(project);
+        }} />
+      ))}</div>
       <dialog className="project-dialog" ref={dialog} aria-labelledby="project-dialog-title"
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
         onClose={() => { setSelected(undefined); trigger.current?.focus({ preventScroll: true }); }}>
