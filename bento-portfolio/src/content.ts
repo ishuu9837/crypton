@@ -21,6 +21,7 @@ export type Project = {
   repo?: string;
   linkLabel?: string;
   illustration?: boolean;
+  previewVideo?: string;
 };
 
 export const projects: Project[] = [
@@ -48,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     name: "Applied AI Specialist", image: "/media/applied-ai.jpg", category: "Applied AI / Education",
+    previewVideo: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_012548_ef22562c-c0ae-4816-ad9d-f8922af4e6a7.mp4",
     overview: "A hands-on AI engineering roadmap",
     detail: "The Applied AI Engineer site organizes a 20-day curriculum around practical missions, projects, and progress tracking.",
     stack: "AI engineering · Curriculum · Web app", url: "https://applied-ai-engineer-nu.vercel.app",

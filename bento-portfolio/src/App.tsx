@@ -164,6 +164,22 @@ function About() {
   );
 }
 
+function AcademyProjectPreview({ src, visible }: { src: string; visible: boolean }) {
+  const reducedMotion = useReducedMotion();
+  return (
+    <span className="academy-project-preview" aria-hidden="true">
+      {visible && !reducedMotion && (
+        <video src={src} autoPlay muted loop playsInline preload="none" />
+      )}
+      <span className="academy-project-copy">
+        <span>Field Academy</span>
+        <strong>Applied AI<br />Engineering</strong>
+        <span>20 hands-on lessons · 2 portfolio projects</span>
+      </span>
+    </span>
+  );
+}
+
 function ProjectCard({ project, index, onOpen }: {
   project: Project; index: number; onOpen: (trigger: HTMLButtonElement) => void;
 }) {
@@ -175,7 +191,11 @@ function ProjectCard({ project, index, onOpen }: {
       <button className="project-preview" type="button" aria-haspopup="dialog"
         aria-label={"View project details for " + project.name} onClick={event => onOpen(event.currentTarget)}>
         <span className="project-preview-frame" ref={frame} data-playing={project.illustration ? undefined : visible}>
-          <span className="project-preview-window"><img src={project.image} alt="" loading="lazy" decoding="async" /></span>
+          <span className="project-preview-window">
+            {project.previewVideo
+              ? <AcademyProjectPreview src={project.previewVideo} visible={visible} />
+              : <img src={project.image} alt="" loading="lazy" decoding="async" />}
+          </span>
         </span>
         <span className="project-card-meta">
           <span className="project-note">{project.category.split(" / ")[0]}</span>
@@ -228,7 +248,9 @@ function Projects() {
             <button type="button" className="white-button icon-button" aria-label="Close project details" autoFocus
               onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button>
           </header>
-          <img src={selected.image} alt={selected.name + (selected.illustration ? " illustration" : " website screenshot")} />
+          {selected.previewVideo
+            ? <AcademyProjectPreview src={selected.previewVideo} visible />
+            : <img src={selected.image} alt={selected.name + (selected.illustration ? " illustration" : " website screenshot")} />}
           <div className="project-dialog-copy">
             <h4>{selected.overview}</h4>
             <p>{selected.detail}</p>
