@@ -7,8 +7,14 @@
   "redirects": [
     {
       "source": "/miracle",
-      "destination": "https://miracle-three-rho.vercel.app",
+      "destination": "/miracle/",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/miracle/:path*",
+      "destination": "https://miracle-three-rho.vercel.app/:path*"
     }
   ]
 }
