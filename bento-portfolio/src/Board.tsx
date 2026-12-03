@@ -1,3 +1,4 @@
+import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 import { motion, useMotionValue } from "framer-motion";
@@ -27,10 +28,10 @@ export function Board({ children, name, showHint = true }: {
     <>
       <div className="board-toolbar">
         <p id={name + "-hint"} className={showHint ? undefined : "sr-only"}>Drag the pieces or focus one and use the arrow keys.</p>
-        <button className="white-button icon-button board-reset" type="button" aria-label="Reset layout" title="Reset layout"
+        <NeonEdgeButton className="white-button icon-button board-reset" type="button" aria-label="Reset layout" title="Reset layout"
           onClick={() => setVersion(v => v + 1)}>
           <RotateCcw size={16} aria-hidden="true" />
-        </button>
+        </NeonEdgeButton>
       </div>
       <div className="dot-board" ref={bounds}>
         <div key={version}>{children(bounds)}</div>
