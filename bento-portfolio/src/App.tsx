@@ -183,38 +183,44 @@ function AcademyProjectPreview({ src, visible }: { src: string; visible: boolean
 function ProjectCard({ project, index, onOpen }: {
   project: Project; index: number; onOpen: (trigger: HTMLButtonElement) => void;
 }) {
-  const frame = useRef<HTMLSpanElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const visible = useInView(frame);
+  const tools = project.stack.split(" · ");
 
   return (
-    <article className="project-card">
-      <button className="project-preview" type="button" aria-haspopup="dialog"
-        aria-label={"View project details for " + project.name} onClick={event => onOpen(event.currentTarget)}>
-        <span className="project-preview-frame" ref={frame} data-playing={project.illustration ? undefined : visible}>
-          <span className="project-preview-window">
+    <article className="pc">
+      <div className="pc-frame" ref={frame} data-playing={project.illustration ? undefined : visible}>
+        <div className="pc-mat">
+          <div className="pc-screen">
             {project.previewVideo
               ? <AcademyProjectPreview src={project.previewVideo} visible={visible} />
               : <img src={project.image} alt="" loading="lazy" decoding="async" />}
-          </span>
-        </span>
-        <span className="project-card-meta">
-          <span className="project-note">{project.category.split(" / ")[0]}</span>
-          <span className="project-stamp micro">EXP. {String(index + 1).padStart(3, "0")}</span>
-          <span className="preview-action">Project details <ArrowRight size={13} aria-hidden="true" /></span>
-        </span>
-      </button>
-      <div className="project-card-copy">
-        <div className="project-title-row">
-          <h3>{project.name}</h3>
-          <div className="project-links">
-            {project.repo && <a className="project-link project-repo" href={project.repo} target="_blank" rel="noopener noreferrer"
-              aria-label={project.name + " on GitHub"} title="GitHub repository"><Github size={15} aria-hidden="true" /></a>}
-            {project.url && <a className="project-link project-live" href={project.url} target="_blank" rel="noopener noreferrer"
-              aria-label={project.name + " live site"}>Live <ArrowUpRight size={12} aria-hidden="true" /></a>}
           </div>
         </div>
-        <p className="project-summary">{project.overview}</p>
-        <p className="project-stack micro"><span>Made with</span> {project.stack}</p>
+        <span className="pc-sticker">{project.category.split(" / ")[0]}</span>
+      </div>
+      <div className="pc-meta">
+        <span className="pc-exp">EXP. {String(index + 1).padStart(3, "0")}</span>
+        <button className="pc-btn" type="button" aria-haspopup="dialog"
+          aria-label={"View project details for " + project.name} onClick={event => onOpen(event.currentTarget)}>
+          Project details <ArrowRight size={18} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="pc-titlerow">
+        <h3 className="pc-title">{project.name}</h3>
+        <div className="pc-links">
+          {project.repo && <a className="pc-btn pc-icon-btn" href={project.repo} target="_blank" rel="noopener noreferrer"
+            aria-label={project.name + " on GitHub"} title="GitHub repository"><Github size={18} aria-hidden="true" /></a>}
+          {project.url && <a className="pc-btn" href={project.url} target="_blank" rel="noopener noreferrer"
+            aria-label={project.name + " live site"}>Live <ArrowUpRight size={18} aria-hidden="true" /></a>}
+        </div>
+      </div>
+      <p className="pc-tagline">{project.overview}</p>
+      <div className="pc-made">
+        <span className="pc-made-label">Made with</span>
+        <span className="pc-made-list">
+          {tools.map((item, i) => <span key={i}>{item}</span>)}
+        </span>
       </div>
     </article>
   );
