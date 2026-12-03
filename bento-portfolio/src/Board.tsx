@@ -4,7 +4,7 @@ import { motion, useMotionValue } from "framer-motion";
 import { RotateCcw } from "lucide-react";
 
 export function Board({ children, name, showHint = true }: {
-  children: (bounds: RefObject<HTMLDivElement>) => ReactNode;
+  children: (bounds: RefObject<HTMLDivElement | null>) => ReactNode;
   name: string;
   showHint?: boolean;
 }) {
@@ -40,7 +40,7 @@ export function Board({ children, name, showHint = true }: {
 }
 
 export function BoardPiece({ bounds, label, board, className, children }: {
-  bounds: RefObject<HTMLDivElement>;
+  bounds: RefObject<HTMLDivElement | null>;
   label: string;
   board: string;
   className: string;
@@ -49,7 +49,7 @@ export function BoardPiece({ bounds, label, board, className, children }: {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const [raised, setRaised] = useState(false);
-  const drag = useRef<{ pointer: number; x: number; y: number; clientX: number; clientY: number }>();
+  const drag = useRef<{ pointer: number; x: number; y: number; clientX: number; clientY: number } | undefined>(undefined);
 
   function move(element: HTMLElement, nextX: number, nextY: number) {
     const board = bounds.current;
