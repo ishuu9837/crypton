@@ -392,14 +392,6 @@ function Backpack() {
             <img className="backpack-mac" src="/media/macbook-air-m5-midnight.png" alt="Midnight MacBook Air M5, closed" loading="lazy" decoding="async" />
             <figcaption>I use this to cook</figcaption>
           </figure>
-          <figure className="backpack-figure">
-            <img className="backpack-phone" src="/media/iphone-15-plus-pink-cutout.png" alt="Pink iPhone 15 Plus shown from front and back" loading="lazy" decoding="async" />
-            <figcaption>I use this for convo</figcaption>
-          </figure>
-          <figure className="backpack-figure">
-            <img className="backpack-coke" src="/media/diet-coke-cutout.png" alt="Silver Diet Coke can" loading="lazy" decoding="async" />
-            <figcaption>A must item</figcaption>
-          </figure>
           <a className="backpack-download" href="/media/idea-to-prototype-playbook.pdf" download="Idea-to-Prototype-Playbook.pdf" aria-label="Download Idea to Prototype Playbook PDF">
             <figure className="backpack-figure backpack-book-figure">
               <img className="backpack-book" src="/media/idea-to-prototype-playbook-cover.png" alt="Idea to Prototype Playbook cover; click to download the PDF" loading="lazy" decoding="async" />
