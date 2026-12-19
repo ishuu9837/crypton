@@ -68,7 +68,7 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
 
   return (
     <dialog ref={dialog} className="gate" aria-label="Enter portfolio" onCancel={finish}>
-      <iframe title="Slide to Confirm" src="/fold/slide-to-confirm.html"
+      <iframe title="Slide to enter" src="/fold/slide-to-confirm.html"
         onLoad={event => connect(event.currentTarget)} onError={finish} />
     </dialog>
   );
