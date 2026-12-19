@@ -200,10 +200,12 @@ html:has(.project-dialog[open]){overflow:hidden}
 .gate{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000;color:#fff;color-scheme:dark}
 html:has(.gate[open]){overflow:hidden;background:#000}
 .gate::backdrop{background:#000}
-.gate{--slider-center:calc(max(2dvh,env(safe-area-inset-bottom)) + min(87px,17.5dvh))}
+.gate{background:#000 url("/media/lock-screen.png") center center / min(180vw,150dvh) auto no-repeat;--slider-center:calc(max(2dvh,env(safe-area-inset-bottom)) + min(87px,17.5dvh))}
 .gate-profile{position:absolute;bottom:calc(var(--slider-center) + 44px);width:100%;display:grid;justify-items:center;gap:7px;font:600 15px/1.2 var(--font-ui);z-index:1;pointer-events:none}
-.gate-avatar{background:#16161d;width:clamp(42px,7dvh,60px);aspect-ratio:1;overflow:hidden;border-radius:50%;border:1px solid #ffffff66}
+.gate-avatar{background:#16161d;width:clamp(48px,8.5dvh,74px);aspect-ratio:1;overflow:hidden;border-radius:50%;border:1px solid #ffffff66}
 .gate-avatar img{width:225%;max-width:none;transform:translate(-25%,-7%)}
+@media(max-height:680px){.gate{background-position:center 37%;background-size:auto 55dvh}}
+@media(max-height:510px){.gate{background-position:center 36%;background-size:auto 31dvh}}
 @media(max-height:420px){
   .gate-clock{margin-top:3dvh}
   .gate-profile{gap:3px;bottom:calc(var(--slider-center) + 36px)}
