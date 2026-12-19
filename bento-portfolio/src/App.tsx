@@ -3,7 +3,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, RotateCcw, Twitter, X } from "lucide-react";
-import { Intro, shouldShowIntro } from "./Intro";
+import { Intro } from "./Intro";
 import { Board, BoardPiece } from "./Board";
 import { ThemeToggle } from "./ThemeToggle";
 import { certifications, email, gallery, github, instagram, linkedin, projects, researchCases, toolkit, twitter } from "./content";
@@ -414,21 +414,23 @@ function Contact() {
 }
 
 export function App() {
-  const [intro, setIntro] = useState(shouldShowIntro);
-  const [entered, setEntered] = useState(!intro);
+  const [intro, setIntro] = useState(true);
+  const [entered, setEntered] = useState(false);
   useEffect(() => {
-    if (location.hash) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "instant" });
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) setIntro(true);
     }
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
   }, []);
 
   const finish = useCallback(() => {
     setIntro(false);
     setEntered(true);
     requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: "instant" });
+      else window.scrollTo({ top: 0, behavior: "instant" });
       document.getElementById("main")?.focus({ preventScroll: true });
     });
   }, []);

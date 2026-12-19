@@ -1,12 +1,32 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const key = "eswar-slide-seen";
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  weekday: "long", month: "long", day: "numeric",
+});
 
-export function shouldShowIntro() {
-  const params = new URLSearchParams(location.search);
-  if (params.get("skip") === "1" || location.hash) return false;
-  if (params.get("intro") === "1") return true;
-  try { return sessionStorage.getItem(key) !== "1"; } catch { return true; }
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    let timer: number;
+    function sync() {
+      clearTimeout(timer);
+      setNow(new Date());
+      timer = window.setTimeout(sync, 60000 - Date.now() % 60000);
+    }
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  return (
+    <time className="gate-clock" dateTime={now.toISOString()}>
+      <span>{dateFormat.format(now)}</span>
+      <strong>{now.getHours() % 12 || 12}:{String(now.getMinutes()).padStart(2, "0")}</strong>
+    </time>
+  );
 }
 
 export function Intro({ onFinish }: { onFinish: () => void }) {
@@ -26,7 +46,6 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
     if (!dialog.current?.open) return;
     observer.current?.disconnect();
     dialog.current.close();
-    try { sessionStorage.setItem(key, "1"); } catch {}
     onFinish();
   }
 
@@ -50,7 +69,7 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
     const style = doc.createElement("style");
     style.textContent = `
       html, body, #root .land { background: black }
-      #root .room { opacity: .28; mask-image: radial-gradient(ellipse, black 5%, transparent 71%) }
+      #root .room { display: none }
       #root .sandbox > [role=slider] { --track: 56px; zoom: 1; width: 256px; height: 56px; font-size: 15px; max-width: 100% }
     `;
     doc.head.append(style);
@@ -68,6 +87,7 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
 
   return (
     <dialog ref={dialog} className="gate" aria-label="Enter portfolio" onCancel={finish}>
+      <Clock />
       <iframe title="Slide to enter" src="/fold/slide-to-confirm.html"
         onLoad={event => connect(event.currentTarget)} onError={finish} />
     </dialog>

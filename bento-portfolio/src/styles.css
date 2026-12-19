@@ -200,7 +200,17 @@ html:has(.project-dialog[open]){overflow:hidden}
 .gate{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000;color:#fff;color-scheme:dark}
 html:has(.gate[open]){overflow:hidden;background:#000}
 .gate::backdrop{background:#000}
-.gate iframe{opacity:0;display:block;width:100%;height:100%;border:0;background:#000}
+.gate iframe{position:absolute;bottom:max(2dvh,env(safe-area-inset-bottom));left:0;opacity:0;display:block;width:100%;height:min(174px,35dvh);border:0;background:#000}
+.gate-clock{display:grid;justify-items:center;margin-top:max(10dvh,env(safe-area-inset-top));text-align:center;font-family:"DM Sans",system-ui,sans-serif}
+.gate-clock span{font-size:clamp(18px,2.7dvh,28px);font-weight:600;letter-spacing:-.035em}
+.gate-clock strong{
+  font-size:min(19vw,13dvh);font-weight:600;letter-spacing:-.025em;line-height:1;
+  padding-right:.025em;background:linear-gradient(165deg,#fff 15%,#d9d9de 52%,#999aa4);
+  background-clip:text;color:transparent
+}
+@media(max-aspect-ratio:3/4){
+  .gate-clock strong{margin-top:1dvh;font-size:min(33vw,17dvh);letter-spacing:0;font-weight:400;transform:scale(.92,1.85);transform-origin:top}
+}
 
 /* White buttons with black labels in either theme. */
 .white-button{
