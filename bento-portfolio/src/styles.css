@@ -201,6 +201,9 @@ html:has(.project-dialog[open]){overflow:hidden}
 html:has(.gate[open]){overflow:hidden;background:#000}
 .gate::backdrop{background:#000}
 .gate{background:#000 url("/media/lock-screen.png") center / cover no-repeat;--slider-center:calc(max(2dvh,env(safe-area-inset-bottom)) + min(87px,17.5dvh))}
+@media(max-width:767px) and (orientation:portrait){
+  .gate{background-image:url("/media/lock-mobile.jpeg");background-size:min(220vw,145dvh) auto}
+}
 .gate-profile{position:absolute;bottom:calc(var(--slider-center) + 44px);width:100%;display:grid;justify-items:center;gap:7px;font:600 15px/1.2 var(--font-ui);z-index:1;pointer-events:none}
 .gate-avatar{background:#16161d;width:clamp(48px,8.5dvh,74px);aspect-ratio:1;overflow:hidden;border-radius:50%;border:1px solid #ffffff66}
 .gate-avatar img{width:225%;max-width:none;transform:translate(-25%,-7%)}
