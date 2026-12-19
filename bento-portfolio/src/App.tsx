@@ -389,28 +389,6 @@ function Gallery() {
   );
 }
 
-function Backpack() {
-  return (
-    <section className="profile-section backpack-section" id="backpack" aria-labelledby="backpack-title">
-      <article className="project-card board-card">
-        <div className="profile-heading"><span className="micro">06 / Everyday carry</span><h2 id="backpack-title">My Backpack</h2></div>
-        <div className="backpack-board">
-          <figure className="backpack-figure">
-            <img className="backpack-mac" src="/media/macbook-air-m5-midnight.png" alt="Midnight MacBook Air M5, closed" loading="lazy" decoding="async" />
-            <figcaption>I use this to cook</figcaption>
-          </figure>
-          <a className="backpack-download" href="/media/idea-to-prototype-playbook.pdf" download="Idea-to-Prototype-Playbook.pdf" aria-label="Download Idea to Prototype Playbook PDF">
-            <figure className="backpack-figure backpack-book-figure">
-              <img className="backpack-book" src="/media/idea-to-prototype-playbook-cover.png" alt="Idea to Prototype Playbook cover; click to download the PDF" loading="lazy" decoding="async" />
-              <figcaption>My tool</figcaption>
-            </figure>
-          </a>
-        </div>
-      </article>
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <footer id="contact" className="profile-section contact-section" aria-labelledby="contact-title">
@@ -473,7 +451,6 @@ export function App() {
         <Toolkit />
         <Certifications />
         <Gallery />
-        <Backpack />
         <Contact />
       </main>
     </>
