@@ -89,7 +89,6 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
     <dialog ref={dialog} className="gate" aria-label="Enter portfolio" onCancel={finish}>
       <Clock />
       <div className="gate-profile">
-        <div className="gate-avatar"><img src="/media/ish-at-work-cutout.png" alt="" /></div>
         Y Eswar
       </div>
       <iframe title="Slide to enter" src="/fold/slide-to-confirm.html"

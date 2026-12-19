@@ -204,12 +204,10 @@ html:has(.gate[open]){overflow:hidden;background:#000}
 @media(max-width:767px) and (orientation:portrait){
   .gate{background-image:url("/media/lock-mobile.jpeg");background-size:min(220vw,145dvh) auto}
 }
-.gate-profile{position:absolute;bottom:calc(var(--slider-center) + 44px);width:100%;display:grid;justify-items:center;gap:7px;font:600 15px/1.2 var(--font-ui);z-index:1;pointer-events:none}
-.gate-avatar{background:#16161d;width:clamp(48px,8.5dvh,74px);aspect-ratio:1;overflow:hidden;border-radius:50%;border:1px solid #ffffff66}
-.gate-avatar img{width:225%;max-width:none;transform:translate(-25%,-7%)}
+.gate-profile{position:absolute;bottom:calc(var(--slider-center) + 44px);width:100%;display:grid;justify-items:center;font:600 15px/1.2 var(--font-ui);z-index:1;pointer-events:none}
 @media(max-height:420px){
   .gate-clock{margin-top:3dvh}
-  .gate-profile{gap:3px;bottom:calc(var(--slider-center) + 36px)}
+  .gate-profile{bottom:calc(var(--slider-center) + 36px)}
 }
 .gate iframe{position:absolute;bottom:max(2dvh,env(safe-area-inset-bottom));left:0;opacity:0;display:block;width:100%;height:min(174px,35dvh);border:0;background:#000}
 .gate-clock{display:grid;justify-items:center;margin-top:max(10dvh,env(safe-area-inset-top));text-align:center;font-family:"DM Sans",system-ui,sans-serif}
