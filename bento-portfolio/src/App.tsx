@@ -160,7 +160,7 @@ function About() {
           <AboutPreview name="Telex Website">Telex</AboutPreview> is a Mac teleprompter for comfortable script reading.</p>
         <p className="about-hint">Hover or tap an underline to preview my work.</p>
       </div>
-      <AIImageReveal className="about-portrait" src="/media/ish-at-work-cutout.png"
+      <AIImageReveal data-symbiote-foreground="" className="about-portrait" src="/media/ish-at-work-cutout.png"
         alt="Illustration of Y Eswar working at his laptop" />
     </div>
   );
