@@ -2,9 +2,8 @@ import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, RotateCcw, Twitter, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, RotateCcw, Twitter, X } from "lucide-react";
 import { Intro, shouldShowIntro } from "./Intro";
-import type { IntroPlayer } from "./Intro";
 import { Board, BoardPiece } from "./Board";
 import { ThemeToggle } from "./ThemeToggle";
 import { certifications, email, gallery, github, instagram, linkedin, projects, researchCases, toolkit, twitter } from "./content";
@@ -27,9 +26,7 @@ function Reveal({ children, className, delay = 0, x = 0, y = 30 }: {
   </motion.div>;
 }
 
-function Hero({ sound, onSoundChange, onReplay }: {
-  sound: boolean; onSoundChange: () => void; onReplay: () => void;
-}) {
+function Hero({ onReplay }: { onReplay: () => void }) {
   const reduced = useReducedMotion();
   const entrance = (delay: number, y: number) => ({
     initial: reduced ? false as const : { opacity: 0, y },
@@ -45,10 +42,6 @@ function Hero({ sound, onSoundChange, onReplay }: {
             {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="header-controls">
-            <NeonEdgeButton className="white-button icon-button" type="button" onClick={onSoundChange}
-              aria-label="Replay sound" aria-pressed={sound} title={sound ? "Replay sound on" : "Replay sound off"}>
-              {sound ? <Volume2 size={17} aria-hidden="true" /> : <VolumeX size={17} aria-hidden="true" />}
-            </NeonEdgeButton>
             <ThemeToggle />
             <NeonEdgeButton className="white-button icon-button" type="button" onClick={onReplay} aria-label="Replay intro" title="Replay intro">
               <RotateCcw size={17} aria-hidden="true" />
@@ -421,12 +414,8 @@ function Contact() {
 }
 
 export function App() {
-  const [autoplay] = useState(shouldShowIntro);
-  const [entered, setEntered] = useState(!autoplay);
-  const [sound, setSound] = useState(false);
-  const player = useRef<IntroPlayer>(null);
-
-  function replay() { player.current?.play(sound); }
+  const [intro, setIntro] = useState(shouldShowIntro);
+  const [entered, setEntered] = useState(!intro);
   useEffect(() => {
     if (location.hash) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
@@ -436,16 +425,20 @@ export function App() {
   }, []);
 
   const finish = useCallback(() => {
+    setIntro(false);
     setEntered(true);
-    requestAnimationFrame(() => document.getElementById("main")?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      document.getElementById("main")?.focus({ preventScroll: true });
+    });
   }, []);
 
   return (
     <>
       <a className="skip-content" href="#main">Skip to content</a>
-      <Intro ref={player} autoplay={autoplay} onFinish={finish} />
+      {intro && <Intro onFinish={finish} />}
       <main className="site" id="main" tabIndex={-1}>
-        {entered ? <Hero sound={sound} onSoundChange={() => setSound(v => !v)} onReplay={replay} /> : <div className="hero-reserve" aria-hidden="true" />}
+        {entered ? <Hero onReplay={() => setIntro(true)} /> : <div className="hero-reserve" aria-hidden="true" />}
         <Projects />
         <Research />
         <Toolkit />

@@ -1,82 +1,75 @@
-import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
 
-const key = "eswar-oled-intro-seen";
+const key = "eswar-slide-seen";
 
 export function shouldShowIntro() {
   const params = new URLSearchParams(location.search);
-  if (params.get("skip") === "1" || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (params.get("skip") === "1" || location.hash) return false;
   if (params.get("intro") === "1") return true;
   try { return sessionStorage.getItem(key) !== "1"; } catch { return true; }
 }
 
-export type IntroPlayer = { play: (withSound: boolean) => void };
+export function Intro({ onFinish }: { onFinish: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const observer = useRef<MutationObserver | null>(null);
 
-export const Intro = forwardRef<IntroPlayer, { autoplay: boolean; onFinish: () => void }>(
-  function Intro({ autoplay, onFinish }, ref) {
-    const dialog = useRef<HTMLDialogElement>(null);
-    const video = useRef<HTMLVideoElement>(null);
-    const timer = useRef<number | undefined>(undefined);
-    const run = useRef(0);
-    const [muted, setMuted] = useState(true);
+  useLayoutEffect(() => {
+    const gate = dialog.current!;
+    gate.showModal();
+    return () => {
+      observer.current?.disconnect();
+      gate.close();
+    };
+  }, []);
 
-    const finish = useCallback(() => {
-      if (!dialog.current?.open) return;
-      run.current++;
-      window.clearTimeout(timer.current);
-      try { sessionStorage.setItem(key, "1"); } catch {}
-      video.current?.pause();
-      dialog.current.close();
-      onFinish();
-    }, [onFinish]);
+  function finish() {
+    if (!dialog.current?.open) return;
+    observer.current?.disconnect();
+    dialog.current.close();
+    try { sessionStorage.setItem(key, "1"); } catch {}
+    onFinish();
+  }
 
-    const play = useCallback((withSound: boolean) => {
-      const film = video.current!;
-      const element = dialog.current!;
-      if (!element.open) element.showModal();
-      film.currentTime = 0;
-      film.muted = !withSound;
-      setMuted(film.muted);
-      const attempt = ++run.current;
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(finish, 9500);
-      film.play().catch(() => {
-        if (attempt !== run.current) return;
-        if (!film.muted) {
-          film.muted = true;
-          setMuted(true);
-          film.play().catch(() => { if (attempt === run.current) finish(); });
-        } else {
-          finish();
+  function connect(frame: HTMLIFrameElement) {
+    const doc = frame.contentDocument;
+    const slider = doc?.querySelector<HTMLElement>('[role="slider"]');
+    if (!doc?.getElementById("root")) return finish();
+    if (!slider) {
+      // The standalone React root may commit just after the frame loads.
+      observer.current = new MutationObserver(() => {
+        if (doc.querySelector('[role="slider"]')) {
+          observer.current?.disconnect();
+          connect(frame);
         }
       });
-    }, [finish]);
-
-    useImperativeHandle(ref, () => ({ play }), [play]);
-    useEffect(() => {
-      if (autoplay) play(false);
-      return () => window.clearTimeout(timer.current);
-    }, [autoplay, play]);
-
-    function toggleSound() {
-      const film = video.current!;
-      film.muted = !film.muted;
-      setMuted(film.muted);
+      observer.current.observe(doc.body, { childList: true, subtree: true });
+      return;
     }
-
-    return (
-      <dialog ref={dialog} className="gate" aria-label="Portfolio introduction"
-        onCancel={event => { event.preventDefault(); finish(); }}>
-        <video ref={video} src="/media/intro.mp4" preload={autoplay ? "auto" : "none"} playsInline aria-hidden="true"
-          onEnded={finish} onError={finish} />
-        <div className="gate-actions">
-          <NeonEdgeButton className="gate-sound" type="button" onClick={toggleSound} aria-label={muted ? "Unmute intro" : "Mute intro"}>
-            {muted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
-          </NeonEdgeButton>
-          <NeonEdgeButton className="gate-skip" type="button" onClick={finish} autoFocus>Skip intro <span aria-hidden="true">↗</span></NeonEdgeButton>
-        </div>
-      </dialog>
-    );
+    // Keep the Fold export intact. These overrides live only inside its document.
+    doc.documentElement.classList.add("dark");
+    const style = doc.createElement("style");
+    style.textContent = `
+      html, body, #root .land { background: black }
+      #root .room { opacity: .28; mask-image: radial-gradient(ellipse, black 5%, transparent 71%) }
+      #root .sandbox > [role=slider] { --track: 56px; zoom: 1; width: 256px; height: 56px; font-size: 15px; max-width: 100% }
+    `;
+    doc.head.append(style);
+    frame.style.opacity = "1";
+    let confirmed = false;
+    observer.current?.disconnect();
+    observer.current = new MutationObserver(() => {
+      if (slider.dataset.state === "success") confirmed = true;
+      // Let Fold run its pending and success timers before revealing the profile.
+      if (confirmed && slider.dataset.state === "idle") finish();
+    });
+    observer.current.observe(slider, { attributes: true, attributeFilter: ["data-state"] });
+    slider.focus({ preventScroll: true });
   }
-);
+
+  return (
+    <dialog ref={dialog} className="gate" aria-label="Enter portfolio" onCancel={finish}>
+      <iframe title="Slide to Confirm" src="/fold/slide-to-confirm.html"
+        onLoad={event => connect(event.currentTarget)} onError={finish} />
+    </dialog>
+  );
+}
