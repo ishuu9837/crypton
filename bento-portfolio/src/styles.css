@@ -128,7 +128,7 @@ html:has(.project-dialog[open]){overflow:hidden}
 .project-dialog-copy{display:grid;justify-items:start;gap:11px;margin-top:19px}
 .project-dialog-copy h4{font-size:clamp(20px,2.7vw,29px);font-weight:700;line-height:1.13}
 .project-dialog-copy p:not(.micro){font-size:clamp(16px,2vw,20px);line-height:1.4}
-.project-dialog-copy a{margin-top:4px}
+.project-dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 
 /* Supporting sections */
 .profile-section{padding:clamp(24px,4svh,48px) clamp(12px,1.65vw,28px) 0}

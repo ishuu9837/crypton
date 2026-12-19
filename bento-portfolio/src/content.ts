@@ -18,6 +18,7 @@ export type Project = {
   detail: string;
   stack: string;
   url?: string;
+  demoUrl?: string;
   repo?: string;
   linkLabel?: string;
   illustration?: boolean;
@@ -25,6 +26,16 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    name: "SpendWise", image: "/media/spendwise.png", category: "Full stack / Personal finance",
+    overview: "Track expenses against a monthly budget",
+    detail: "Log a purchase, see how much of your budget remains, and compare six months of spending. Search your own ledger by title, category, or date, or try the demo with sample purchases.",
+    stack: "React · Node.js · Express · MongoDB",
+    url: "https://spendwise-yeswar.onrender.com/",
+    demoUrl: "https://spendwise-yeswar.onrender.com/demo/",
+    repo: github + "/spendwise",
+    linkLabel: "Open SpendWise",
+  },
   {
     ...previews[1], category: "Recommendations / Web",
     overview: "A different route to your next film",

@@ -257,9 +257,14 @@ function Projects() {
             <h4>{selected.overview}</h4>
             <p>{selected.detail}</p>
             <p className="micro">{selected.stack}</p>
-            {(selected.url || selected.repo) && <a className="white-button" href={selected.url ?? selected.repo} target="_blank" rel="noopener noreferrer">
-              {selected.linkLabel ?? (selected.url ? "Visit website" : "View source")} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>}
+            <div className="project-dialog-actions">
+              {(selected.url || selected.repo) && <a className="white-button" href={selected.url ?? selected.repo} target="_blank" rel="noopener noreferrer">
+                {selected.linkLabel ?? (selected.url ? "Visit website" : "View source")} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>}
+              {selected.demoUrl && <a className="white-button" href={selected.demoUrl} target="_blank" rel="noopener noreferrer">
+                Try without signing in <ArrowUpRight size={16} aria-hidden="true" />
+              </a>}
+            </div>
           </div>
         </article>}
       </dialog>
