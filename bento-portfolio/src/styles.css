@@ -217,7 +217,7 @@ html:has(.gate[open]){overflow:hidden;background:#000}
   background-clip:text;color:transparent
 }
 @media(max-aspect-ratio:3/4){
-  .gate-clock strong{margin-top:1dvh;font-size:min(33vw,17dvh);letter-spacing:0;font-weight:400;transform:scale(.92,1.85);transform-origin:top}
+  .gate-clock strong{margin-top:4px;font-size:clamp(52px,16vw,72px)}
 }
 
 /* White buttons with black labels in either theme. */
