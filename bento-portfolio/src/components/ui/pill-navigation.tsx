@@ -54,13 +54,31 @@ export function PillNavigation({ items, defaultValue, defaultSubValue, onChange 
   const active = open ?? items.find(item => item.id === selected || item.children?.some(child => child.id === selected));
 
   useEffect(() => {
+    const sections = items.flatMap(item => item.children ?? [item])
+      .map(item => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => section !== null);
+    if (!sections.length) return;
+
     const sync = () => {
-      setSelected(location.hash.slice(1) || defaultValue || items[0]?.id);
-      setOpen(undefined);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const marker = Math.max(100, window.innerHeight * .3);
+      const visible = atEnd ? sections.at(-1) : sections.filter(section => section.getBoundingClientRect().top <= marker).at(-1);
+      setSelected(visible?.id ?? defaultValue ?? items[0]?.id);
     };
-    if (location.hash) sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    const scroll = () => {
+      setOpen(undefined);
+      sync();
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    sections.forEach(section => observer.observe(section));
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", sync);
+    };
   }, [items, defaultValue]);
 
   useEffect(() => {
