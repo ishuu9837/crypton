@@ -40,9 +40,10 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
     doc.documentElement.classList.add("dark");
     const style = doc.createElement("style");
     style.textContent = `
+      @font-face { font-family: "Intro Matrix"; src: url("/media/intro-matrix.woff") format("woff"); font-display: swap }
       html, body, #root .land { background: black }
       #root .room { display: none }
-      #root .sandbox > [role=slider] { --track: 56px; zoom: 1; width: 256px; height: 56px; font-size: 15px; max-width: 100% }
+      #root .sandbox > [role=slider] { --track: 56px; zoom: 1; width: 256px; height: 56px; font-family: "Intro Matrix", monospace; font-weight: 400; font-size: 18px; max-width: 100% }
     `;
     doc.head.append(style);
     frame.style.opacity = "1";
