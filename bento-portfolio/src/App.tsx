@@ -1,3 +1,4 @@
+import { PillNavigation } from "./components/ui/pill-navigation";
 import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -11,7 +12,16 @@ import type { Project } from "./content";
 import { AIImageReveal } from "./components/ui/AIImageReveal";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
-const nav = [["Projects", "#projects"], ["Research", "#research"], ["Skills", "#toolkit"], ["Gallery", "#gallery"], ["Contact", "#contact"]];
+const nav = [
+  { id: "projects", label: "Projects" },
+  { id: "research", label: "Research" },
+  { id: "skills", label: "Skills", children: [
+    { id: "toolkit", label: "Skills" },
+    { id: "certifications", label: "Certifications" },
+  ] },
+  { id: "gallery", label: "Gallery" },
+  { id: "contact", label: "Contact" },
+];
 
 function Reveal({ children, className, delay = 0, x = 0, y = 30 }: {
   children: ReactNode; className?: string; delay?: number; x?: number; y?: number;
@@ -38,9 +48,7 @@ function Hero({ onReplay }: { onReplay: () => void }) {
       <motion.header className="hero-header" {...entrance(0, -12)}>
         <a className="site-name" href="#home" aria-label="ishuu.me home">ishuu.me</a>
         <div className="hero-bar">
-          <nav className="hero-nav" aria-label="Primary">
-            {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-          </nav>
+          <PillNavigation items={nav} />
           <div className="header-controls">
             <ThemeToggle />
             <NeonEdgeButton className="white-button icon-button" type="button" onClick={onReplay} aria-label="Replay intro" title="Replay intro">
@@ -58,7 +66,7 @@ function Hero({ onReplay }: { onReplay: () => void }) {
                   event.currentTarget.closest("details")?.removeAttribute("open");
                 }
               }}>
-                {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+                {nav.flatMap(item => item.children ?? [item]).map(({ label, id }) => <a key={id} href={`#${id}`}>{label}</a>)}
               </nav>
             </details>
           </div>
