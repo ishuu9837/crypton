@@ -6,11 +6,9 @@
   --black:#0b0b0c;--ice:#f6f5f3;--muted:#c3c0bb;--line:#373532;--surface:#171615;--raised:#23211f;
   --tinted:#23211f;--accent:#fff;--focus-ring:#c5c5c5;--board-dot:#958471;
   --maroon:#8b2445;--maroon-ink:#741d39;--ink:#151413;--paper:#efe8d9;
-  --font-display:Bangers,Impact,sans-serif;
-  --font-note:Caveat,cursive;
-  --font-ui:"DM Sans",system-ui,sans-serif;
-  --font-serif:"Instrument Serif",Georgia,serif;
-  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --font-ui:"Intro Matrix",ui-monospace,monospace;
+  --font-display:var(--font-ui);--font-note:var(--font-ui);--font-serif:var(--font-ui);--font-mono:var(--font-ui);
+  font-synthesis:none;
   --gutter:clamp(18px,4vw,64px);--radius:clamp(24px,4vw,52px);color-scheme:dark
 }
 :root[data-theme="light"]{
@@ -20,7 +18,9 @@
 }
 *{box-sizing:border-box}
 html,body,#root,.site{margin:0;padding:0;background:var(--black);color:var(--ice);font-family:var(--font-ui)}
-.site{overflow-x:clip}
+.site{overflow-x:clip;overflow-wrap:anywhere}
+.site :is(h1,h2,h3){text-wrap:balance}
+.profile-heading h2{max-width:100%}
 /* Keep the paper behind the site without trapping the switch below the canvases. */
 :root[data-theme="light"] body{isolation:isolate}
 :root[data-theme="light"] :is(#root,.site){background:transparent}
@@ -61,12 +61,12 @@ img{display:block}
 .about-section{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3svh,34px) clamp(18px,4vw,64px);padding:clamp(24px,4svh,46px) 0 clamp(18px,3svh,36px)}
 .about-center{position:relative;z-index:2;min-width:0;max-width:665px;color:var(--muted);font-size:clamp(15px,1.25vw,18px);line-height:1.5}
 .about-intro{grid-column:1/-1}
-.about-intro h1{color:var(--ice);font-size:clamp(44px,min(13vw,20svh),175px);line-height:.98;white-space:nowrap}
+.about-intro h1{color:var(--ice);font-size:min(8.45vw,16svh,124px);line-height:.98;white-space:nowrap}
 .about-intro .about-tagline{margin-top:5px;color:var(--ice);font:700 clamp(23px,3.2vw,38px)/1.1 var(--font-note)}
-.about-tagline strong,.about-center h2 em{text-decoration:underline .13em var(--maroon);text-underline-offset:.14em;text-decoration-skip-ink:auto}
+.about-tagline strong,.about-center h2 em{text-decoration:underline .07em var(--maroon);text-underline-offset:.14em;text-decoration-skip-ink:auto}
 .about-center .about-kicker{color:var(--ice);margin-bottom:12px}
 .about-kicker span{color:var(--muted)}
-.about-center h2{margin-bottom:12px;color:var(--ice);font-size:clamp(26px,min(3.2vw,5.5svh),46px);font-weight:700;letter-spacing:-.055em;line-height:1.08}
+.about-center h2{margin-bottom:12px;color:var(--ice);font-size:clamp(26px,min(3.2vw,5.5svh),46px);font-weight:700;letter-spacing:0;line-height:1.08}
 .about-center h2 em{color:var(--ice);font-style:normal}
 .about-center p + p{margin-top:10px}
 .about-center .about-hint{margin-top:11px;font:700 clamp(16px,1.5vw,21px)/1.2 var(--font-note)}
@@ -84,7 +84,7 @@ img{display:block}
 @keyframes about-card-in{from{opacity:0;transform:translateY(-4px) rotate(0)}}
 .about-portrait{width:min(100%,520px,48svh);height:auto;justify-self:center;align-self:center}
 .about-intro h1,.section-heading,.profile-heading h2,.contact-card h2,.project-card-copy h3{font-family:var(--font-display);font-weight:400;letter-spacing:.02em}
-.about-intro h1,.section-heading,.profile-heading h2,.contact-card h2{text-shadow:.04em .048em var(--maroon)}
+.about-intro h1,.section-heading,.profile-heading h2,.contact-card h2{text-shadow:.018em .021em var(--maroon)}
 .section-heading{font-size:clamp(45px,7.7vw,108px);line-height:1.04}
 .projects-section{text-align:center;padding:clamp(40px,6vw,85px) var(--gutter) 10px}
 .projects-section>.micro{display:block;margin-bottom:20px;opacity:.67}
@@ -147,7 +147,7 @@ html:has(.project-dialog[open]){overflow:hidden}
 .research-card h3{font-size:clamp(19px,2.1vw,29px);line-height:1.15;font-weight:700}
 .research-card p{color:var(--muted)}
 .research-card .project-link{padding-inline:8px}
-.profile-heading h2{font-size:clamp(39px,8svh,70px);line-height:.99}
+.profile-heading h2{font-size:min(8.7vw,8svh,70px);line-height:.99}
 /* Scrapbook boards and credentials */
 .board-card .profile-heading{border:0;padding:0;margin-bottom:10px}
 .board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;color:var(--muted);font-size:14px}
@@ -191,7 +191,7 @@ html:has(.project-dialog[open]){overflow:hidden}
 .contact-copy{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(13px,3vw,38px);padding:clamp(26px,5.6svh,64px) var(--contact-inset) clamp(23px,4.8svh,54px)}
 .contact-status{display:flex;align-items:center;gap:8px;margin-bottom:20px;color:#c6c1ba}
 .contact-status::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#24b76a;box-shadow:0 0 0 3px #24b76a40}
-.contact-card h2{font-size:clamp(40px,min(8.5vw,13svh),125px);line-height:.94}
+.contact-card h2{font-size:min(6.5vw,10svh,94px);line-height:.94}
 .contact-card h2 span{display:inline-block}
 .contact-drink{position:relative;display:grid;justify-items:center;width:clamp(82px,13vw,150px)}
 .contact-drink img{width:72%;height:auto;max-height:clamp(84px,19svh,164px);object-fit:contain;rotate:8deg;filter:drop-shadow(3px 5px 8px #0006)}
@@ -264,7 +264,7 @@ body:has(> canvas[data-symbiote]) .hero-bar{z-index:101}
 .certification-card .white-button{font-size:12px;gap:5px;padding-inline:8px}
 @media(min-width:701px) and (max-height:850px){
   .profile-section{padding-top:18px}
-  .profile-heading h2{font-size:clamp(38px,7.2svh,53px)}
+  .profile-heading h2{font-size:min(8.7vw,7.2svh,53px)}
   .profile-section .board-toolbar{margin-bottom:9px}
   .profile-section .board-reset{min-height:34px}
   .skill-spread{padding-block:9px}
@@ -319,7 +319,6 @@ body:has(> canvas[data-symbiote]) .hero-bar{z-index:101}
 @media(max-width:619px){
   .about-section{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "portrait" "copy";gap:12px}
   .about-intro{grid-area:intro}
-  .about-intro h1{font-size:clamp(37px,9vw,68px)}
   .about-center{grid-area:copy}
   .about-portrait{grid-area:portrait;width:min(64vw,220px,17svh)}
 }
@@ -340,14 +339,13 @@ body:has(> canvas[data-symbiote]) .hero-bar{z-index:101}
 }
 @media(max-width:510px) and (max-height:700px){
   .about-section{padding:16px 0 12px;gap:9px}
-  .about-intro h1{font-size:clamp(34px,9vw,52px)}
   .about-intro .about-tagline{font-size:20px}
   .about-center{font-size:14px;line-height:1.4}
   .about-center h2{font-size:24px;margin-bottom:9px}
   .about-center p+p,.about-center .about-hint{margin-top:8px}
   .about-center .about-kicker{margin:0 0 7px}
   .profile-section{padding-top:16px}
-  .profile-heading h2{font-size:clamp(33px,6.2svh,43px)}
+  .profile-heading h2{font-size:min(8.7vw,6.2svh,43px)}
   .board-toolbar{margin-bottom:8px;font-size:12px}
   .research-card{padding:7px;gap:5px;font-size:12px;line-height:1.3}
   .research-card h3{font-size:14px}
@@ -356,7 +354,7 @@ body:has(> canvas[data-symbiote]) .hero-bar{z-index:101}
   .photo-piece figure{padding:5px 5px 7px}
   .photo-piece figcaption{font-size:14px;padding-top:5px}
   .contact-card{--contact-inset:14px}
-  .contact-card h2{font-size:35px}
+  .contact-card h2{font-size:min(9vw,35px)}
   .contact-copy{grid-template-columns:minmax(0,1fr) 50px;gap:7px;padding-block:18px 13px}
   .contact-status{margin-bottom:10px}
   .contact-message p{font-size:14px;line-height:1.4}
@@ -375,7 +373,7 @@ body:has(> canvas[data-symbiote]) .hero-bar{z-index:101}
 .academy-project-preview video,.academy-project-preview::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .academy-project-preview video{z-index:-2;object-fit:cover}
 .academy-project-preview::after{z-index:-1;content:"";background:linear-gradient(180deg,#0004,#000a)}
-.academy-project-copy{display:grid;gap:clamp(4px,2cqw,12px);padding:8px;font-family:"Comic Sans MS","Comic Neue",cursive;text-shadow:0 1px 8px #000}
+.academy-project-copy{display:grid;gap:clamp(4px,2cqw,12px);padding:8px;font-family:var(--font-ui);text-shadow:0 1px 8px #000}
 .academy-project-copy span{font-size:clamp(9px,3cqw,15px)}
 .academy-project-copy strong{font-size:clamp(20px,9cqw,62px);line-height:.98}
 .project-dialog .academy-project-preview{max-height:42dvh;border-radius:10px}
