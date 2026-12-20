@@ -57,6 +57,7 @@ export type AirportMatrixCity = (typeof AIRPORT_MATRIX_CITIES)[AirportMatrixCity
 export interface AirportMatrixClockProps {
   /** One to five IDs from the supported city list. Defaults to three cities. */
   cities?: AirportMatrixCityId[];
+  timeOnly?: boolean;
   /** 24-hour airport-board time by default. */
   format?: '12h' | '24h';
   /** Include seconds in each city time. */
@@ -263,6 +264,7 @@ const AirportMatrixClockRow = memo(function AirportMatrixClockRow({
 
 export function AirportMatrixClock({
   cities,
+  timeOnly = false,
   format = '24h',
   showSeconds = false,
   updateInterval = 1000,
@@ -322,6 +324,15 @@ export function AirportMatrixClock({
     const city = AIRPORT_MATRIX_CITIES[id];
     return { id, ...city, time: formatCityTime(new Date(now), city.timeZone, format, showSeconds) };
   }), [selectedCities, now, format, showSeconds]);
+
+  if (timeOnly) {
+    const { time, timeZone } = rows[0];
+    return (
+      <time className={className} aria-label={`${time.accessible} ${timeZone}`}>
+        <MatrixText text={time.matrix} label={time.accessible} reduceMotion={reduceMotion} rebuildId={0} />
+      </time>
+    );
+  }
 
   return (
     <section

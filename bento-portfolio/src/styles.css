@@ -213,18 +213,8 @@ html:has(.gate[open]){overflow:hidden;background:#000}
   .gate-profile{bottom:calc(var(--slider-center) + 36px)}
 }
 .gate iframe{position:absolute;bottom:max(2dvh,env(safe-area-inset-bottom));left:0;opacity:0;display:block;width:100%;height:min(174px,35dvh);border:0;background:#000}
-.gate .gate-clock{position:absolute;top:15%;left:50%;transform:translate(-50%,-50%);width:min(92vw,420px);background-color:#101012;color:#fafafa;border-color:#ffffff26}
-.gate-clock :is(header,li){border-color:#ffffff1c;padding:clamp(2px,.7dvh,7px) 14px}
-.gate-clock header{color:#aaa}
-.gate-clock li{grid-template-columns:1fr 2fr}
-.gate-clock li svg,.gate-clock li span.shrink-0{width:min(3.4vw,1.8dvh,16px)}
-@media(max-height:740px){
-  .gate-clock footer{display:none}
-}
-@media(max-height:540px){
-  .gate-clock header{display:none}
-  .gate-clock li{line-height:1;font-size:10px}
-}
+.gate-clock{position:absolute;top:15%;left:50%;transform:translate(-50%,-50%);display:flex;color:#fafafa}
+.gate-clock svg,.gate-clock .shrink-0{width:min(11vw,6dvh,56px)}
 
 /* White buttons with black labels in either theme. */
 .white-button{

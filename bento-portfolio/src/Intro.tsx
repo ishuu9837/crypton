@@ -59,7 +59,7 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
 
   return (
     <dialog ref={dialog} className="gate" aria-label="Enter portfolio" onCancel={finish}>
-      <AirportMatrixClock className="gate-clock" showControls={false} />
+      <AirportMatrixClock className="gate-clock" cities={["new-delhi"]} timeOnly />
       <div className="gate-profile">
         Y Eswar
       </div>
