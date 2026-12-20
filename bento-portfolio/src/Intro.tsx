@@ -1,33 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  weekday: "long", month: "long", day: "numeric",
-});
-
-function Clock() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    let timer: number;
-    function sync() {
-      clearTimeout(timer);
-      setNow(new Date());
-      timer = window.setTimeout(sync, 60000 - Date.now() % 60000);
-    }
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
-
-  return (
-    <time className="gate-clock" dateTime={now.toISOString()}>
-      <span>{dateFormat.format(now)}</span>
-      <strong>{now.getHours() % 12 || 12}:{String(now.getMinutes()).padStart(2, "0")}</strong>
-    </time>
-  );
-}
+import { useLayoutEffect, useRef } from "react";
+import { AirportMatrixClock } from "./components/ui/AirportMatrixClock";
 
 export function Intro({ onFinish }: { onFinish: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -87,7 +59,7 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
 
   return (
     <dialog ref={dialog} className="gate" aria-label="Enter portfolio" onCancel={finish}>
-      <Clock />
+      <AirportMatrixClock className="gate-clock" showControls={false} />
       <div className="gate-profile">
         Y Eswar
       </div>

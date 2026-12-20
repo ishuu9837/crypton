@@ -3,7 +3,7 @@ import { NeonEdgeButton } from "./components/ui/NeonEdgeButton";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, RotateCcw, Twitter, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, LockKeyhole, Twitter, X } from "lucide-react";
 import { Intro } from "./Intro";
 import { Board, BoardPiece } from "./Board";
 import { ThemeToggle } from "./ThemeToggle";
@@ -38,6 +38,12 @@ function Reveal({ children, className, delay = 0, x = 0, y = 30 }: {
 
 function Hero({ onReplay }: { onReplay: () => void }) {
   const reduced = useReducedMotion();
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, []);
   const entrance = (delay: number, y: number) => ({
     initial: reduced ? false as const : { opacity: 0, y },
     animate: { opacity: 1, y: 0 },
@@ -45,14 +51,14 @@ function Hero({ onReplay }: { onReplay: () => void }) {
   });
   return (
     <section className="hero" id="home" aria-labelledby="hero-heading">
-      <motion.header className="hero-header" {...entrance(0, -12)}>
+      <header className="hero-header">
         <a className="site-name" href="#home" aria-label="ishuu.me home">ishuu.me</a>
-        <div className="hero-bar">
+        <motion.div className="hero-bar" data-scrolled={scrolled} layoutRoot {...entrance(0, -12)}>
           <PillNavigation items={nav} />
           <div className="header-controls">
             <ThemeToggle />
-            <NeonEdgeButton className="white-button icon-button" type="button" onClick={onReplay} aria-label="Replay intro" title="Replay intro">
-              <RotateCcw size={17} aria-hidden="true" />
+            <NeonEdgeButton className="white-button icon-button" type="button" onClick={onReplay} aria-label="Return to lock screen" title="Return to lock screen">
+              <LockKeyhole size={17} aria-hidden="true" />
             </NeonEdgeButton>
             <details className="mobile-menu" onKeyDown={event => {
               if (event.key === "Escape" && event.currentTarget.open) {
@@ -70,8 +76,8 @@ function Hero({ onReplay }: { onReplay: () => void }) {
               </nav>
             </details>
           </div>
-        </div>
-      </motion.header>
+        </motion.div>
+      </header>
       <About />
     </section>
   );
