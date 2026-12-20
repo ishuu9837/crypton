@@ -57,7 +57,7 @@ export type AirportMatrixCity = (typeof AIRPORT_MATRIX_CITIES)[AirportMatrixCity
 export interface AirportMatrixClockProps {
   /** One to five IDs from the supported city list. Defaults to three cities. */
   cities?: AirportMatrixCityId[];
-  timeOnly?: boolean;
+  compact?: boolean;
   /** 24-hour airport-board time by default. */
   format?: '12h' | '24h';
   /** Include seconds in each city time. */
@@ -77,6 +77,7 @@ const DEFAULT_CITIES: AirportMatrixCityId[] = ['los-angeles', 'london', 'tokyo']
 const SUPPORTED_COUNTRIES: AirportMatrixCountry[] = ['India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Japan'];
 
 const GLYPHS: Readonly<Record<string, readonly string[]>> = {
+  ',': ['00000', '00000', '00000', '00000', '00110', '00100', '01000'],
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'], B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
   C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'], D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
   E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'], F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
@@ -264,7 +265,7 @@ const AirportMatrixClockRow = memo(function AirportMatrixClockRow({
 
 export function AirportMatrixClock({
   cities,
-  timeOnly = false,
+  compact = false,
   format = '24h',
   showSeconds = false,
   updateInterval = 1000,
@@ -325,11 +326,19 @@ export function AirportMatrixClock({
     return { id, ...city, time: formatCityTime(new Date(now), city.timeZone, format, showSeconds) };
   }), [selectedCities, now, format, showSeconds]);
 
-  if (timeOnly) {
+  if (compact) {
     const { time, timeZone } = rows[0];
+    const date = new Date(now).toLocaleDateString('en-US', {
+      timeZone, weekday: 'long', month: 'long', day: 'numeric',
+    });
+    const [digits, period] = time.matrix.replace(/^0(?=\d:)/, '').split(' ');
     return (
-      <time className={className} aria-label={`${time.accessible} ${timeZone}`}>
-        <MatrixText text={time.matrix} label={time.accessible} reduceMotion={reduceMotion} rebuildId={0} />
+      <time className={className} aria-label={`${date}, ${time.accessible} ${timeZone}`}>
+        <MatrixText className="matrix-date" text={date} label={date} reduceMotion={reduceMotion} rebuildId={0} />
+        <span className="matrix-time">
+          <MatrixText text={digits} label={digits} reduceMotion={reduceMotion} rebuildId={0} />
+          {period && <MatrixText className="matrix-period" text={period} label={period} reduceMotion={reduceMotion} rebuildId={0} />}
+        </span>
       </time>
     );
   }
