@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { AirportMatrixClock } from "./components/ui/AirportMatrixClock";
+import { AirportMatrixClock, MatrixText } from "./components/ui/AirportMatrixClock";
 
 export function Intro({ onFinish }: { onFinish: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -61,7 +61,7 @@ export function Intro({ onFinish }: { onFinish: () => void }) {
     <dialog ref={dialog} className="gate" aria-label="Enter portfolio" onCancel={finish}>
       <AirportMatrixClock className="gate-clock" cities={["new-delhi"]} compact format="12h" />
       <div className="gate-profile">
-        Y Eswar
+        <MatrixText text="Y Eswar" label="Y Eswar" reduceMotion rebuildId={0} />
       </div>
       <iframe title="Slide to enter" src="/fold/slide-to-confirm.html"
         onLoad={event => connect(event.currentTarget)} onError={finish} />

@@ -175,7 +175,7 @@ const MatrixCharacter = memo(function MatrixCharacter({ char, index, reduceMotio
   );
 });
 
-const MatrixText = memo(function MatrixText({ text, reduceMotion, rebuildId, label, className = '' }: { text: string; reduceMotion: boolean; rebuildId: number; label: string; className?: string }) {
+export const MatrixText = memo(function MatrixText({ text, reduceMotion, rebuildId, label, className = '' }: { text: string; reduceMotion: boolean; rebuildId: number; label: string; className?: string }) {
   return (
     <span
       aria-label={label}
