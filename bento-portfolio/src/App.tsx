@@ -453,15 +453,15 @@ export function App() {
     <>
       <a className="skip-content" href="#main">Skip to content</a>
       {intro && <Intro onFinish={finish} />}
-      <main className="site" id="main" tabIndex={-1}>
-        {entered ? <Hero onReplay={() => setIntro(true)} /> : <div className="hero-reserve" aria-hidden="true" />}
+      {entered && <main className="site" id="main" tabIndex={-1}>
+        <Hero onReplay={() => setIntro(true)} />
         <Projects />
         <Research />
         <Toolkit />
         <Certifications />
         <Gallery />
         <Contact />
-      </main>
+      </main>}
     </>
   );
 }

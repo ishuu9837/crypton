@@ -211,7 +211,7 @@ html:has(.project-dialog[open]){overflow:hidden}
 .gate{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000;color:#fff;color-scheme:dark}
 html:has(.gate[open]){overflow:hidden;background:#000}
 .gate::backdrop{background:#000}
-.gate{background:#000 url("/media/lock-screen.png") center / min(110vw,110dvh) auto no-repeat;--slider-center:calc(max(2dvh,env(safe-area-inset-bottom)) + min(87px,17.5dvh))}
+.gate{background:#000 url("/media/intro-glass.webp") center / min(110vw,110dvh) auto no-repeat;--slider-center:calc(max(2dvh,env(safe-area-inset-bottom)) + min(87px,17.5dvh))}
 
 .gate-profile{position:absolute;bottom:calc(var(--slider-center) + 44px);width:100%;display:grid;justify-items:center;z-index:1;pointer-events:none}
 @media(max-height:420px){
