@@ -113,8 +113,8 @@ type Props = {
 
 export default function DotName({
   text = 'ESWAR',
-  dotStaggerMs = 48,
-  letterPauseMs = 140,
+  dotStaggerMs = 35,
+  letterPauseMs = 90,
   className = '',
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -124,7 +124,7 @@ export default function DotName({
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
-    const FADE = 240;
+    const FADE = 280;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clean =
       text
@@ -152,7 +152,8 @@ export default function DotName({
       ctx!.fillStyle = '#fff';
       for (const d of dots) {
         if (t < d.at) break;
-        ctx!.globalAlpha = Math.min(1, (t - d.at) / FADE);
+        const progress = Math.min(1, (t - d.at) / FADE);
+        ctx!.globalAlpha = progress * progress * (3 - 2 * progress);
         ctx!.beginPath();
         ctx!.arc(d.x, d.y, radius, 0, Math.PI * 2);
         ctx!.fill();
@@ -176,8 +177,8 @@ export default function DotName({
       const lines = width < 640 ? clean.split(' ') : [clean];
       const blockUnits = lines.length * 1.35 - 0.35;
       const size = Math.min(
-        (width * 0.86) / Math.max(...lines.map(unitsOf)),
-        (height * 0.7) / blockUnits,
+        (width * 0.60) / Math.max(...lines.map(unitsOf)),
+        Math.min(height * 0.46, 150) / blockUnits,
       );
       const spacing = Math.max(3.5, size * 0.145);
       radius = Math.max(1.1, spacing * 0.28);
