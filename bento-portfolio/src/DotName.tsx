@@ -147,19 +147,21 @@ export default function DotName({
     const start = performance.now();
 
     function draw(now: number) {
-      const t = still ? Infinity : now - start;
+      const hold = 600;
+      const fadeOut = 240;
+      const t = still ? end : Math.max(0, now - start) % (end + hold + fadeOut);
+      const opacity = 1 - Math.max(0, t - end - hold) / fadeOut;
       ctx!.clearRect(0, 0, width, height);
       ctx!.fillStyle = '#fff';
       for (const d of dots) {
         if (t < d.at) break;
         const progress = Math.min(1, (t - d.at) / FADE);
-        ctx!.globalAlpha = progress * progress * (3 - 2 * progress);
+        ctx!.globalAlpha = opacity * progress * progress * (3 - 2 * progress);
         ctx!.beginPath();
         ctx!.arc(d.x, d.y, radius, 0, Math.PI * 2);
         ctx!.fill();
       }
-      // Stop animating once every dot is fully visible.
-      if (t < end) frame = requestAnimationFrame(draw);
+      if (!still && dots.length) frame = requestAnimationFrame(draw);
     }
 
     function layout() {
@@ -202,7 +204,7 @@ export default function DotName({
           at += letterPauseMs;
         });
       });
-      end = at + FADE;
+      end = (dots.at(-1)?.at ?? 0) + FADE;
 
       cancelAnimationFrame(frame);
       draw(performance.now()); // Redraw at once so resizing never blinks.
