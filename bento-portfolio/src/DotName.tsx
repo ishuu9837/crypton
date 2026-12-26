@@ -148,15 +148,19 @@ export default function DotName({
 
     function draw(now: number) {
       const hold = 600;
-      const fadeOut = 240;
-      const t = still ? end : Math.max(0, now - start) % (end + hold + fadeOut);
-      const opacity = 1 - Math.max(0, t - end - hold) / fadeOut;
+      // Reuse the stroke timeline at a faster pace for the outgoing dots.
+      const eraseStart = end + hold;
+      const erasePace = 0.45;
+      const cycle = eraseStart + (end - FADE) * erasePace + FADE;
+      const t = still ? end : Math.max(0, now - start) % cycle;
       ctx!.clearRect(0, 0, width, height);
       ctx!.fillStyle = '#fff';
       for (const d of dots) {
         if (t < d.at) break;
-        const progress = Math.min(1, (t - d.at) / FADE);
-        ctx!.globalAlpha = opacity * progress * progress * (3 - 2 * progress);
+        const fadeEnd = eraseStart + d.at * erasePace + FADE;
+        if (t >= fadeEnd) continue;
+        const progress = Math.min(1, (t - d.at) / FADE, (fadeEnd - t) / FADE);
+        ctx!.globalAlpha = progress * progress * (3 - 2 * progress);
         ctx!.beginPath();
         ctx!.arc(d.x, d.y, radius, 0, Math.PI * 2);
         ctx!.fill();
