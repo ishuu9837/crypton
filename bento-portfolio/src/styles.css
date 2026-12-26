@@ -211,18 +211,13 @@ html:has(.project-dialog[open]){overflow:hidden}
 .gate{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000;color:#fff;color-scheme:dark}
 html:has(.gate[open]){overflow:hidden;background:#000}
 .gate::backdrop{background:#000}
-.gate{background:#000 url("/media/intro-glass.webp") center / min(110vw,110dvh) auto no-repeat;--slider-center:calc(max(2dvh,env(safe-area-inset-bottom)) + min(87px,17.5dvh))}
-
-.gate-profile{position:absolute;bottom:calc(var(--slider-center) + 44px);width:100%;display:grid;justify-items:center;z-index:1;pointer-events:none}
-@media(max-height:420px){
-  .gate-profile{bottom:calc(var(--slider-center) + 36px)}
-}
+.gate-name{position:absolute;inset:30% 0 max(20%,calc(min(174px,35dvh) + max(2dvh,env(safe-area-inset-bottom))));pointer-events:none}
 .gate iframe{position:absolute;bottom:max(2dvh,env(safe-area-inset-bottom));left:0;opacity:0;display:block;width:100%;height:min(174px,35dvh);border:0;background:#000}
 .gate-clock{position:absolute;top:15%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:min(2dvh,18px);color:#fafafa}
-.gate-profile,.gate-clock .matrix-date{--dot-width:min(3.6vw,1.8dvh,15px)}
+.gate-clock .matrix-date{--dot-width:min(3.6vw,1.8dvh,15px)}
 .matrix-time{display:flex;align-items:flex-end;gap:min(2vw,14px);--dot-width:min(11vw,6dvh,56px)}
 .matrix-period{--dot-width:min(4vw,2dvh,19px)}
-:is(.gate-clock,.gate-profile) :is(svg,.shrink-0){width:var(--dot-width)}
+.gate-clock :is(svg,.shrink-0){width:var(--dot-width)}
 
 /* White buttons with black labels in either theme. */
 .white-button{
